@@ -91,3 +91,4 @@ set envelope_from=yes
 Standardmäßig ist das Projekt so aufgebaut, dass ihr euch jetzt erstmal mit simulierten Daten ansehen könnt, ob alles soweit funktioniert.
 Dazu mittels `sudo reboot` den Raspberry neustarten und etwa 15 Minuten laufen lassen.
 Anschließend im Webbrowser auf einem beliebigen Gerät die Adresse des Raspberrys eingeben und es sollte eine Website angezeigt werden, die in etwa so aussieht:
+
