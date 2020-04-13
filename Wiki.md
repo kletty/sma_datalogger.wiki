@@ -5,7 +5,7 @@ Somit werden auch lediglich Geräte unterstützt, die ausdrücklich durch YASDI 
 Die Entwicklung dieses Projektes findet auf einem Raspberry Pi statt. Dies ist auch die zu bevorzugende Hardware für den späteren Betrieb.
 
 ## Installation
-### Installation der aktuellen Raspbian lite version auf einer SD karte
+### Installation der aktuellen Raspbian lite version auf einer SD-Karte
 Die aktuelle lite-Version von Raspbian auf der offiziellen Seite herunterladen und auf eine SD-Karte flashen. Ich nutze dazu bevorzugt das Programm https://www.balena.io/etcher/
 
 
@@ -26,10 +26,20 @@ eingeben und mit Enter bestätigen. Darauf sollten einige Sicherheitsabfragen ko
 ### Basiseinstellungen des Raspberrys
 Gebt nun den Befehl `sudo raspi-config` ein und bestätigt mit Enter.
 1. Arbeitet ihr mit Tastatur solltet ihr als erstes das Tastaturlayout unter "4 Localisation Options" und "I3 Change Keyboard Layout" auf deutsch umstellen. Bei reinem SSH-Zugriff ist dies nicht notwendig.
-1. Ändert das Passwrt des Benutzers pi unter "1 Change User Password"
+1. Ändert das Passwort des Benutzers pi unter "1 Change User Password"
 1. Falls ihr statt eines LAN-Kabels das WLAN nutzen möchtet geht auf "2 Network Options" und "N2 Wi-fi" und gebt bei SSID euren WLAN-Namen ein und anschließend das Passwort.
 1. Passt unter "4 Localisation Options" und "I2 Change Timezone" die Zeitzone auf Europa, Berlin an, da sonst eure Daten später um eine Stunde versetzt angezeigt werden.
 1. Bestätigt mit Finish und führt einen Neustart durch, falls ihr danach gefragt werdet.
+
+### Repository clonen
+Nach dem Neustart loggt ihr euch nun wieder ein als Nutzer pi und mit eurem neu vergebenen Passwort.
+Danach führt ihr die folgenden Befehle aus um euren Raspberry erst einmal auf den neusten Stand zu bringen:
+1. `sudo apt-get update` 
+1. `sudo apt-get upgrade -y`
+1. `sudo apt-get install git -y`
+1. git 
+
+
 
 
 
