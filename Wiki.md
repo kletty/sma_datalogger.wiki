@@ -93,3 +93,6 @@ Dazu mittels `sudo reboot` den Raspberry neustarten und etwa 15 Minuten laufen l
 Anschließend im Webbrowser auf einem beliebigen Gerät die Adresse des Raspberrys eingeben und es sollte eine Website angezeigt werden, die in etwa so aussieht:
 ![Datalogger](https://user-images.githubusercontent.com/63598047/79142713-35504c80-7dbc-11ea-816d-3910bcba49f8.png)
 
+
+### Anpassen an eigene Bedürfnisse und Go Live
+...
