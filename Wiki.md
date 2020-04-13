@@ -11,5 +11,6 @@ Die aktuelle lite-Version von Raspbian auf der offiziellen Seite herunterladen u
 
 ### Zugang zu Raspberry sicherstellen
 Für die folgenden Schritte muss der Zugriff auf den Raspberry sichergestellt werden, um Befehle einzugeben. Es sollte also entweder eine Tastatur und Bildschirm angeschlossen werden **oder** der SSH-Zugriff zugelassen werden.
+
 SSH aktivieren: Ich aktiviere SSH direkt nach dem Flashen der SD karte durch das anlegen der datei "ssh" ohne Dateiendung auf der boot-partition der SD-Kare (siehe: http://raspberry.tips/raspberrypi-tutorials/ssh-am-raspberry-pi-aktivieren-neue-methode-mit-raspbian-25-11-2016)
 
