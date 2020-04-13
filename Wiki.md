@@ -48,7 +48,7 @@ Danach führt ihr die folgenden Befehle aus um euren Raspberry erst einmal auf d
 ### Einstellungen für Email-Report
 Um den täglichen Report als Mail versenden zu können, benötigt der Raspi noch einige Einstellungen. Die folgenden Einstellungen sind mit einem Gmail-Account erprobt.
 1. `sudo nano ~/.msmtprc`, um die Konfigurationsdatei zu öffnen
-1. Folgende Einstellungen einfügen und USER und USERPASSWORD durch Benutzernamen und Benutzerpasswort ersetzen
+1. Folgende Einstellungen einfügen und **USER** und **USERPASSWORD** durch Benutzernamen und Benutzerpasswort ersetzen
 ```
 # Set default values for all following accounts.
 defaults
@@ -61,11 +61,31 @@ logfile        ~/.msmtp.log
 account        default
 host           smtp.gmail.com
 port           587
-from           **USER**@gmail.com
-user           **USER**
-password       **USERPASSWORD**
+from           USER@gmail.com
+user           USER
+password       USERPASSWORD
 ```
+3. Speichern mit Strg+o und anschließend Enter
+1. Schließen mit Strg+x
+1. `sudo chown pi:pi ~/.msmtprc`
+1. `sudo chmod o-r ~/.msmtprc`
+1. `sudo chmod g-r ~/.msmtprc`
+1. `sudo nano ~/.muttrc`
+1. Folgende Einstellungen einfügen und **USER** durch Benutzernamen ersetzen (realname kann frei gewählt werden und wird als Absender angezeigt)
+```
+set sendmail="/usr/bin/msmtp"
+set use_from=yes
+set realname="Solar report"
+set from=USER@gmail.com
+set envelope_from=yes
+```
+10. Speichern mit Strg+o und anschließend Enter
+1. Schließen mit Strg+x
+1. Testen der Einstellung durch senden einer Testmail. **recipent@domain.com** ersetzen durch die Emailadresse, an die die Testmail gesendet werden soll!
 
+`echo "Hello this is sending email using msmtp" | msmtp recipent@domain.com`
+
+13. Schaut in euer Postfach, ob ihr die Email empfangen habt.
 
 
 
