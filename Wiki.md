@@ -37,7 +37,7 @@ Danach führt ihr die folgenden Befehle aus um euren Raspberry erst einmal auf d
 1. `sudo apt-get update` 
 1. `sudo apt-get upgrade -y`
 1. `sudo apt-get install git -y`
-1. git 
+1. `git clone https://github.com/kletty/sma_datalogger.git` Wichtig ist, dass ihr euch zu diesem Zeitpunkt im Verzeichnis befindet, was daran zu erkennen ist, dass die Kommandozeile mit pi@raspberrypi:~ $ beginnt. Sollte sie solltet ihr euch wo anders befinden (z.B. pi@raspberrypi:/etc $), dann kommt ihr mit `cd ~` zurück.
 
 
 
