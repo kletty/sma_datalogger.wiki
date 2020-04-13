@@ -14,11 +14,23 @@ Für die folgenden Schritte muss der Zugriff auf den Raspberry sichergestellt we
 
 SSH aktivieren (nur wenn nicht mit Bildschirm und Tastatur gearbeitet wird): Ich aktiviere SSH direkt nach dem Flashen der SD-Karte durch das anlegen der Datei "ssh" ohne Dateiendung auf der boot-partition der SD-Kare (siehe: http://raspberry.tips/raspberrypi-tutorials/ssh-am-raspberry-pi-aktivieren-neue-methode-mit-raspbian-25-11-2016)
 
-Erster login (ohne SSH): SD-Karte in Raspberry einsetzen und mit Spannung versorgen. Auf dem Bildschirm sollte nach dem Bootvorgang die Aufforderung zum Login erscheinen. Der Benutzername ist pi und das Passwort raspberry.
+Erster login (ohne SSH): SD-Karte in Raspberry einsetzen und mit Spannung versorgen. Auf dem Bildschirm sollte nach dem Bootvorgang die Aufforderung zum Login erscheinen. Der Benutzername ist pi und das Passwort raspberry. Sollte der login scheintern versucht einmal das Passwort raspberrz, da die Tastatur häufig auf Englisch eingestellt ist.
 
 Erster login (mit SSH):
 Vor dem Start auch ein Netzwerkkabel anschließen (Es kann später auch auf WLAN umgestiegen werden). Die IP-Adresse des Raspberrys herausfinden (z.B. in der FritzBox nachsehen). Nehmen wir an sie wäre 192.168.178.10.
 Auf der Kommandozeile (egal ob unter Windows oder Linux)
 `ssh pi@192.168.178.10` 
-eingeben und mit Enter bestätigen. Darauf sollten einige Sicherheitsabfragen kommen. Danach das Passwort raspberry eingeben und mit Enter bestätigen.
+eingeben und mit Enter bestätigen. Darauf sollten einige Sicherheitsabfragen kommen. Danach das Passwort raspberry eingeben und mit Enter bestätigen. Nun solltet ihr auf dem Raspberry sein, was daran zu erkennen ist, dass vor dem Cursor nun `pi@raspberrypi:~ $ ` steht.
+
+
+### Basiseinstellungen des Raspberrys
+Gebt nun den Befehl `sudo raspi-config` ein und bestätigt mit Enter.
+1. Arbeitet ihr mit Tastatur solltet ihr als erstes das Tastaturlayout unter "4 Localisation Options" und "I3 Change Keyboard Layout" auf deutsch umstellen. Bei reinem SSH-Zugriff ist dies nicht notwendig.
+1. Ändert das Passwrt des Benutzers pi unter "1 Change User Password"
+1. Falls ihr statt eines LAN-Kabels das WLAN nutzen möchtet geht auf "2 Network Options" und "N2 Wi-fi" und gebt bei SSID euren WLAN-Namen ein und anschließend das Passwort.
+1. Passt unter "4 Localisation Options" und "I2 Change Timezone" die Zeitzone auf Europa, Berlin an, da sonst eure Daten später um eine Stunde versetzt angezeigt werden.
+1. Bestätigt mit Finish und führt einen Neustart durch, falls ihr danach gefragt werdet.
+
+
+
 
