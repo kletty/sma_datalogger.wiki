@@ -39,6 +39,34 @@ Danach führt ihr die folgenden Befehle aus um euren Raspberry erst einmal auf d
 1. `sudo apt-get install git -y`
 1. `git clone https://github.com/kletty/sma_datalogger.git` Wichtig ist, dass ihr euch zu diesem Zeitpunkt im Verzeichnis befindet, was daran zu erkennen ist, dass die Kommandozeile mit `pi@raspberrypi:~ $` beginnt. Sollte sie solltet ihr euch wo anders befinden (z.B. `pi@raspberrypi:/etc $`), dann kommt ihr mit `cd ~` zurück.
 
+### Installation durchführen
+1. `cd sma_datalogger/`, um in das eben geclonte Repository zu wechseln
+1. `sudo chmod +x install.sh`, um das Installationsscript ausführbar zu machen
+1. `./install.sh`, um das Installationsscript aufzurufen.
+1. Warten, bis alles durchgeführt wurde
+
+### Einstellungen für Email-Report
+Um den täglichen Report als Mail versenden zu können, benötigt der Raspi noch einige Einstellungen. Die folgenden Einstellungen sind mit einem Gmail-Account erprobt.
+1. `sudo nano ~/.msmtprc`, um die Konfigurationsdatei zu öffnen
+1. Folgende Einstellungen einfügen und USER und USERPASSWORD durch Benutzernamen und Benutzerpasswort ersetzen
+```
+# Set default values for all following accounts.
+defaults
+auth           on
+tls            on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+logfile        ~/.msmtp.log
+
+# Gmail
+account        default
+host           smtp.gmail.com
+port           587
+from           USER@gmail.com
+user           USER
+password       USERPASSWORD
+```
+
+
 
 
 
