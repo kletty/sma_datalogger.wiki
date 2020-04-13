@@ -61,9 +61,9 @@ logfile        ~/.msmtp.log
 account        default
 host           smtp.gmail.com
 port           587
-from           USER@gmail.com
-user           USER
-password       USERPASSWORD
+from           **USER**@gmail.com
+user           **USER**
+password       **USERPASSWORD**
 ```
 
 
