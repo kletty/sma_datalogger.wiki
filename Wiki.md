@@ -169,3 +169,6 @@ Scanning dependencies of target datalogger
 [ 95%] Built target yasdi_drv_ip
 [100%] Built target yasdi_drv_serial
 ```
+Sollten hier Fehler erscheinen ist vermutlich in den Schritten eben ein Fehler unterlaufen (z.B. ein ; gelöscht etc.). Diese Fehler müssen behoben werden und der `make` Befehl erneut aufgerufen werden, bis der Prozess erfolgreich durchläuft.
+
+Anschließend muss zuerst der Systemprozess des Datenloggers gestoppt werden mittels `sudo systemctl stop smadatalogger.service` und anschließend das datenlogger-Programm gestartet werden mittels `./datalogger`
