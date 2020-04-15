@@ -159,6 +159,7 @@ Anschließend mit Strg+o, Enter speichern und anschließend mit Strg+x schließe
 
 Nun muss die eben angepasste Software übersetzt werden, was durch ausführen des Befehls `make` gestartet wird. Die Ausgabe des Prozesses sollte in etwa so aussehen:
 ```
+pi@raspberrypi:~/sma_datalogger/yasdi/projects/datalogger/build-gcc $ make
 [ 51%] Built target yasdi
 [ 86%] Built target yasdimaster
 Scanning dependencies of target datalogger
