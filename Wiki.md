@@ -110,10 +110,37 @@ Für den ersten Verbindungsversuch empfehle ich die Verwendung der yasdi-shell, 
 Hierdurch erscheint eine Ausgabe, die in etwa dieser entsprechen sollte:
 ```
 ************************************************************
+
 YASDI Mini Shell (build for Linux)
+
 (This is an test program using YASDI)
+
 ************************************************************
 Switching driver 'COM1' on...false
+
 WARNING: No drivers are online! YASDI can't communicate with devices!
+Command ('?' for help):
 ```
+Damit zeigt die Shell an, dass sie die RS485-Schnittstelle nicht in Betrieb nehmen konnte. Mit Strg+c beenden wir nun erstmal die yasdi-shell und öffnen mit
+`nano yasdi.ini` die Konfigurationsdatei der yasdi-shell.
+
+Die Relevanteste Zeile in dieser Datei ist für uns: `Device=/dev/ttyAMA0`. In dieser Zeile wird festgelegt, welche Serielle Schnittstelle genutzt wird. ttyAMA0 ist für ältere Raspberrys die eingebaute UART-Schnittstelle, die mittels RS485-Shield/Modul für die Kommunikation mit den Wechselrichtern verwendet werden kann. Bei Raspberrys mit WLAN (3B, 3B+, 3A+, Pi Zero W, Pi Zero WH) wird diese Schnittstelle jedoch für das Bluetooth-Modul verwendet. Hier sollte die Zeile zu `Device=/dev/serial0` geändert werden, um die eingebaute UART-Schnittstelle auszuwählen. Vorher muss jedoch über raspi-config über interfacing options die Serial console deaktiviert werden und die Serial hardware aktiviert sein.
+
+Um einen RS485-USB-Stick zu verwenden sollte in der Zeile `Device=/dev/ttyUSB0` eingetragen werden. Mit dem Befehl `ls /dev/ ` kann man sich alle verfügbaren Geräte anzeigen lassen. Durch zweimaliges ausführen des Befehls einmal mit angestecktem und einmal ohne RS485-USB-Stick und anschließendem Vergleich lässt sich die richtige Schnittstelle leicht herausfinden.
+
+Nachdem die gewünschte Schnittstelle in der yasdi.ini Datei eingetragen wurde wird die Datei mit Strg+o, Enter und Strg+x gespeichert und geschlossen. Anschließend wird die yasdi-shell erneut aufgerufen mit `./yasdishell`. Die Ausgabe sollte nun 
+```
+************************************************************
+
+YASDI Mini Shell (build for Linux)
+
+(This is an test program using YASDI)
+
+************************************************************
+Switching driver 'COM1' on...success
+
+Command ('?' for help):
+```
+lauten.
+
 
