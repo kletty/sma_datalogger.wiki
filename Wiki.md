@@ -171,4 +171,5 @@ Scanning dependencies of target datalogger
 ```
 Sollten hier Fehler erscheinen ist vermutlich in den Schritten eben ein Fehler unterlaufen (z.B. ein ; gelöscht etc.). Diese Fehler müssen behoben werden und der `make` Befehl erneut aufgerufen werden, bis der Prozess erfolgreich durchläuft.
 
-Anschließend muss zuerst der Systemprozess des Datenloggers gestoppt werden mittels `sudo systemctl stop smadatalogger.service` und anschließend das datenlogger-Programm gestartet werden mittels `./datalogger`
+Anschließend muss zuerst der Systemprozess des Datenloggers gestoppt werden mittels 
+`sudo systemctl stop smadatalogger.service` und anschließend das datenlogger-Programm gestartet werden mittels `./datalogger`. Die Ausgaben auf der Konsole geben Aufschluss darüber, ob alles soweit klappt, oder was schief laufen könnte.
