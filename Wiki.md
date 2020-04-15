@@ -98,4 +98,14 @@ Anschließend im Webbrowser auf einem beliebigen Gerät die Adresse des Raspberr
 Als nächstes muss der RS485-Bus der Wechselrichter mit dem Raspberry verbunden werden. Dazu gibt es 2 Unterschiedliche Möglichkeiten:
 * RS485-USB-Stick
 * RS485 Modul/Shield + UART von Raspberry
+
 Ich verwende die erste möglichkeit, da solche Sticksfür <5€ bereits zu kaufen sind und die Handhabung etwas einfacher ist. Es müssen lediglich die beiden Datenleitungen "A"="D+" und "B"="D-" verbunden werden. Wenn der Raspi das Ende des Datenbusses darstellt, müssen die beiden Klemmen noch über einen 120 Ohm Widerstand miteinander verbunden werden. In meinem Aufbau übernimmt noch eine Sunny Webbox, die parallel am Bus hängt diesen Abschluss.
+
+### yasdi.ini konfigurieren
+Für den ersten Verbindungsversuch empfehle ich die Verwendung der yasdi-shell, die von SMA bereitgestellt wurde. Hiermit lassen sich die Einstellungen am besten testen.
+1. `cd ~/sma_datalogger/yasdi/projects/generic-cmake/`, um in den yasdi-shell Ordner zu gelangen
+1. `export LD_LIBRARY_PATH=.`
+1. `./yasdishell`, um die yasdi-shell zu starten
+
+Hierdurch erscheint eine Ausgabe
+
