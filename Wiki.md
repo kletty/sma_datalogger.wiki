@@ -153,4 +153,18 @@ In diesem Schritt werden wir die Datenlogger-Anwendung umbauen, sodass sie nicht
 1. In der Zeile darunter die Maximalleistungen der Wechselrichter eingeben in der Reihenfolge, wie sie durch die yasdi-shell vorher gefunden wurden z.B. `double MaxPacValues[] = {1000.0, 2000.0, 3000.0}; //Maximum Power of the devices`, wenn der erste Wechselrichter 1kW, der zweite 2kW und der dritte 3kW hat. Die Anzahl der Werte muss mit der Anzahl der Geräte des vorherigen Schritts übereinstimmen!!!
 1. In der Zeile darunter den Zeitabstand in Sekunden zwischen 2 Abfragen definieren. Standardmäßig sind hier 300 Sekunden definiert, also 5 Minuten. In diesem Intervall wird der Graph der Erträge aktualisiert, was je nach verwendeter Hardware (Raspberry Pi 1,2,3 oder 4) bis zu 1 Minute (Raspberry 1B) dauern kann (Raspberry 3B ca. 20sec).
 1. In der Zeile darunter die Uhrzeit definieren, wann die tägliche Email versendet werden soll. Diese sollte erst gesendet werden, nachdem die Sonne untergegangen ist, also z.B. um 21 Uhr: `long HourWhenEmailIsSend = 21;      //At what time the email conaining the daily statistics shall be send (21 = 9pm)`
-1. Als letztes müssen noch die Empfänger des täglichen reports definiert werden. Dazu In der Zeile darunter alle Emailadressen durch Leerzeichen voneinender getrennt zwischen den "" einfügen. Also z.B. ` char DailyMailReceivers[] = "empfänger1@mail.com empfänger2@mail.com empfänger3@mail.com";`, um den Tagesreport an die Emailadressen empfänger1@mail.com, empfänger2@mail.com und empfänger3@mail.com zu senden.
+1. Als letztes müssen noch die Empfänger des täglichen reports definiert werden. Dazu In der Zeile darunter alle Emailadressen durch Leerzeichen voneinender getrennt zwischen den "" einfügen. Also z.B. ` char DailyMailReceivers[] = "empfaenger1@mail.com empfaenger2@mail.com empfaenger3@mail.com";`, um den Tagesreport an die Emailadressen empfaenger1@mail.com, empfaenger2@mail.com und empfaenger3@mail.com zu senden.
+
+Anschließend mit Strg+o, Enter speichern und anschließend mit Strg+x schließen.
+
+Nun muss die eben angepasste Software übersetzt werden, was durch ausführen des Befehls `make` gestartet wird. Die Ausgabe des Prozesses sollte in etwa so aussehen:
+```
+[ 51%] Built target yasdi
+[ 86%] Built target yasdimaster
+Scanning dependencies of target datalogger
+[ 88%] Building C object CMakeFiles/datalogger.dir/datalogger.o
+[ 91%] Linking C executable datalogger
+[ 91%] Built target datalogger
+[ 95%] Built target yasdi_drv_ip
+[100%] Built target yasdi_drv_serial
+```
