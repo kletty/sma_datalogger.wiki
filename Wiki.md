@@ -142,5 +142,7 @@ Switching driver 'COM1' on...success
 Command ('?' for help):
 ```
 lauten. Ist dies der Fall, konnte die gewünschte Schnittstelle erfolgreich aktiviert werden. Ob nun auch erfolgreich mit den Wechselrichter(n) kommuniziert werden kann, kann ebenfalls in dieser shell getestet werden. Wird als Befehl ein e in die yasdi-shell eingetragen und mit Enter bestätigt wird nach verfügbaren Geräten gesucht. Ist auch dies erfolgreich steht den nächsten Schritten nichts entgegen.
+Mit `cp yasdi.ini ../datalogger/build-gcc/ ` wird die eben erstellte und getestete Konfiguration in das Verzeichnis der Datenlogger-Anwendung kopiert.
 
+### Datenlogger-Anwendung anpassen
 
