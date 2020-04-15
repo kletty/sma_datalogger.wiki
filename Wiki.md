@@ -145,4 +145,12 @@ lauten. Ist dies der Fall, konnte die gewünschte Schnittstelle erfolgreich akti
 Mit `cp yasdi.ini ../datalogger/build-gcc/ ` wird die eben erstellte und getestete Konfiguration in das Verzeichnis der Datenlogger-Anwendung kopiert.
 
 ### Datenlogger-Anwendung anpassen
-
+In diesem Schritt werden wir die Datenlogger-Anwendung umbauen, sodass sie nicht mehr simulierte Daten verwendet sondern stattdessen Messwerte von den vorhandenen Wechselrichtern nutzt.
+1. `cd ~/sma_datalogger/yasdi/projects/datalogger/build-gcc/`, um in den build-ordner der Anwendung zu wechseln.
+1. `nano ../datalogger.c`, um den Programm-Code zu öffnen
+1. Mit den Pfeiltasten zur Zeile `#define Simulation` gehen und "//" davor setzen, sodass die Zeile `//#define Simulation` lautet
+1. Eineige Zeilen weiter nach unten gehen und in der Zeile `char ExpectedNumberOfDevices = 4;   //How many devices are connected` die 4 durch die Anzahl der vorhandenen Wechselrichter ersetzen z.B. 3
+1. In der Zeile darunter die Maximalleistungen der Wechselrichter eingeben in der Reihenfolge, wie sie durch die yasdi-shell vorher gefunden wurden z.B. `double MaxPacValues[] = {1000.0, 2000.0, 3000.0}; //Maximum Power of the devices`, wenn der erste Wechselrichter 1kW, der zweite 2kW und der dritte 3kW hat. Die Anzahl der Werte muss mit der Anzahl der Geräte des vorherigen Schritts übereinstimmen!!!
+1. In der Zeile darunter den Zeitabstand in Sekunden zwischen 2 Abfragen definieren. Standardmäßig sind hier 300 Sekunden definiert, also 5 Minuten. In diesem Intervall wird der Graph der Erträge aktualisiert, was je nach verwendeter Hardware (Raspberry Pi 1,2,3 oder 4) bis zu 1 Minute (Raspberry 1B) dauern kann (Raspberry 3B ca. 20sec).
+1. In der Zeile darunter die Uhrzeit definieren, wann die tägliche Email versendet werden soll. Diese sollte erst gesendet werden, nachdem die Sonne untergegangen ist, also z.B. um 21 Uhr: `long HourWhenEmailIsSend = 21;      //At what time the email conaining the daily statistics shall be send (21 = 9pm)`
+1. Als letztes müssen noch die Empfänger des täglichen reports definiert werden. Dazu In der Zeile darunter alle Emailadressen durch Leerzeichen voneinender getrennt zwischen den "" einfügen. Also z.B. ` char DailyMailReceivers[] = "empfänger1@mail.com empfänger2@mail.com empfänger3@mail.com";`, um den Tagesreport an die Emailadressen empfänger1@mail.com, empfänger2@mail.com und empfänger3@mail.com zu senden.
