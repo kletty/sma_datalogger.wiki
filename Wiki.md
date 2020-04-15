@@ -107,5 +107,13 @@ Für den ersten Verbindungsversuch empfehle ich die Verwendung der yasdi-shell, 
 1. `export LD_LIBRARY_PATH=.`
 1. `./yasdishell`, um die yasdi-shell zu starten
 
-Hierdurch erscheint eine Ausgabe
+Hierdurch erscheint eine Ausgabe, die in etwa dieser entsprechen sollte:
+```
+************************************************************
+YASDI Mini Shell (build for Linux)
+(This is an test program using YASDI)
+************************************************************
+Switching driver 'COM1' on...false
+WARNING: No drivers are online! YASDI can't communicate with devices!
+```
 
