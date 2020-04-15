@@ -91,8 +91,11 @@ set envelope_from=yes
 Standardmäßig ist das Projekt so aufgebaut, dass ihr euch jetzt erstmal mit simulierten Daten ansehen könnt, ob alles soweit funktioniert.
 Dazu mittels `sudo reboot` den Raspberry neustarten und etwa 15 Minuten laufen lassen.
 Anschließend im Webbrowser auf einem beliebigen Gerät die Adresse des Raspberrys eingeben und es sollte eine Website angezeigt werden, die in etwa so aussieht:
-![Datalogger](https://user-images.githubusercontent.com/63598047/79142713-35504c80-7dbc-11ea-816d-3910bcba49f8.png)
+![Webview](https://user-images.githubusercontent.com/63598047/79316470-a6028080-7f04-11ea-9c12-524936a42792.PNG)
 
 
-### Anpassen an eigene Bedürfnisse und Go Live
-...
+### Verbindung zu Wechselrichter herstellen
+Als nächstes muss der RS485-Bus der Wechselrichter mit dem Raspberry verbunden werden. Dazu gibt es 2 Unterschiedliche Möglichkeiten:
+* RS485-USB-Stick
+* RS485 Modul/Shield + UART von Raspberry
+Ich verwende die erste möglichkeit, da solche Sticksfür <5€ bereits zu kaufen sind und die Handhabung etwas einfacher ist. Es müssen lediglich die beiden Datenleitungen "A"="D+" und "B"="D-" verbunden werden. Wenn der Raspi das Ende des Datenbusses darstellt, müssen die beiden Klemmen noch über einen 120 Ohm Widerstand miteinander verbunden werden. In meinem Aufbau übernimmt noch eine Sunny Webbox, die parallel am Bus hängt diesen Abschluss.
